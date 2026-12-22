@@ -365,35 +365,31 @@
             <input type="range" id="s_rcol" min="3.10" max="4.10" step="0.02" value="3.56" oninput="syncFromSlider('rcol')">
           </div>
 
-          <div class="param-item" onmouseenter="setHL('r_bore')" onmouseleave="setHL(null)">
-            <div class="param-top">
-              <div class="param-name"><span class="param-code">R_bore</span><span class="param-desc" id="desc_bore">中心直穿线孔半径（Ø2.50）</span></div>
-              <div class="param-input-wrap"><input class="param-num" type="number" id="n_rbore" min="0.6" max="1.6" step="0.05" value="1.25" onchange="syncFromNum('rbore')"><span class="param-unit">mm</span></div>
-            </div>
-            <input type="range" id="s_rbore" min="0.60" max="1.60" step="0.05" value="1.25" oninput="syncFromSlider('rbore')">
-          </div>
+          <div style="margin-top:4px;padding-top:10px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:11.5px;font-weight:600;color:var(--muted);">固定基准尺寸（只读不可修改）</div>
 
-          <div class="param-item locked" id="wrap_ddisk" onmouseenter="setHL('D_disk')" onmouseleave="setHL(null)">
-            <div class="param-top">
-              <div class="param-name"><span class="param-code">D_disk</span><span class="param-desc">圆盘外径（缩放基准，默认 50）</span></div>
-              <div class="param-input-wrap"><input class="param-num" type="number" id="n_ddisk" min="30" max="70" step="1" value="50" disabled onchange="syncFromNum('ddisk')"><span class="param-unit">mm</span></div>
+            <div class="param-item locked" style="padding:7px 11px;" onmouseenter="setHL('r_bore')" onmouseleave="setHL(null)">
+              <div class="param-top" style="margin-bottom:0;">
+                <div class="param-name"><span class="param-code">R_bore</span><span class="param-desc" id="desc_bore">中心直穿线孔半径（Ø2.50，固定）</span></div>
+                <div class="param-input-wrap"><input class="param-num" type="number" id="n_rbore" value="1.25" disabled readonly><span class="param-unit">mm</span></div>
+              </div>
+              <input type="hidden" id="s_rbore" value="1.25">
             </div>
-            <input type="range" id="s_ddisk" min="30" max="70" step="1" value="50" disabled oninput="syncFromSlider('ddisk')">
-            <div class="lock-bar">
-              <button type="button" class="mini-btn" id="btn_lock_ddisk" onclick="toggleParamLock('ddisk')">🔒 已锁定 · 取消锁定</button>
-              <button type="button" class="mini-btn" onclick="resetLockedParam('ddisk')">↺ 回到默认 (50)</button>
-            </div>
-          </div>
 
-          <div class="param-item locked" id="wrap_lfree" onmouseenter="setHL('L_free')" onmouseleave="setHL(null)">
-            <div class="param-top">
-              <div class="param-name"><span class="param-code">L_free</span><span class="param-desc">单节自由净空高度（默认 13.00）</span></div>
-              <div class="param-input-wrap"><input class="param-num" type="number" id="n_lfree" min="9" max="18" step="0.5" value="13.00" disabled onchange="syncFromNum('lfree')"><span class="param-unit">mm</span></div>
+            <div class="param-item locked" id="wrap_ddisk" style="padding:7px 11px;" onmouseenter="setHL('D_disk')" onmouseleave="setHL(null)">
+              <div class="param-top" style="margin-bottom:0;">
+                <div class="param-name"><span class="param-code">D_disk</span><span class="param-desc">刚性圆盘外径（固定基准）</span></div>
+                <div class="param-input-wrap"><input class="param-num" type="number" id="n_ddisk" value="50" disabled readonly><span class="param-unit">mm</span></div>
+              </div>
+              <input type="hidden" id="s_ddisk" value="50">
             </div>
-            <input type="range" id="s_lfree" min="9.0" max="18.0" step="0.5" value="13.0" disabled oninput="syncFromSlider('lfree')">
-            <div class="lock-bar">
-              <button type="button" class="mini-btn" id="btn_lock_lfree" onclick="toggleParamLock('lfree')">🔒 已锁定 · 取消锁定</button>
-              <button type="button" class="mini-btn" onclick="resetLockedParam('lfree')">↺ 回到默认 (13.00)</button>
+
+            <div class="param-item locked" id="wrap_lfree" style="padding:7px 11px;" onmouseenter="setHL('L_free')" onmouseleave="setHL(null)">
+              <div class="param-top" style="margin-bottom:0;">
+                <div class="param-name"><span class="param-code">L_free</span><span class="param-desc">单节自由净空高度（固定基准）</span></div>
+                <div class="param-input-wrap"><input class="param-num" type="number" id="n_lfree" value="13.00" disabled readonly><span class="param-unit">mm</span></div>
+              </div>
+              <input type="hidden" id="s_lfree" value="13.0">
             </div>
           </div>
         </div>
